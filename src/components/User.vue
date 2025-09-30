@@ -5,11 +5,11 @@
       <span v-if="isLoading"> <i class="fas fa-spinner fa-spin"></i> 正在退出...</span>
       <div class="user-details">
         <div class="avatar">
-          {{ currentUser.name.charAt(0).toUpperCase() }}
+          {{ currentUser?.name.charAt(0).toUpperCase() }}
         </div>
         <div class="user-text">
-          <h4>{{ currentUser.name }}</h4>
-          <p>{{ currentUser.email }}</p>
+          <h4>{{ currentUser?.name }}</h4>
+          <p>{{ currentUser?.email }}</p>
         </div>
       </div>
       <div class="suer-under">
@@ -43,14 +43,17 @@ const debouncedLogout = useDebounce(logout, 600)
 
 <style lang="scss" scoped>
 .user-info {
+  position: fixed;
+  top: 50px;
+  right: 356px;
   background: white;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 25px;
-  margin-top: 30px;
 }
 
 .user-info h3 {
+  text-align: center;
   margin-bottom: 15px;
   padding-bottom: 10px;
   border-bottom: 1px solid #e2e8f0;
@@ -92,6 +95,7 @@ const debouncedLogout = useDebounce(logout, 600)
 
 button {
   background: var(--primary);
+  width: 40%;
   margin-top: 15px;
   color: white;
 }

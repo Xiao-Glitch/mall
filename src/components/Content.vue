@@ -110,14 +110,18 @@ import { useRouter } from 'vue-router'
 import { useProductStore } from '../stores/products'
 import { useCartStore } from '../stores/cartStore'
 import Products from '../components/Products.vue'
+import type { Product } from '@/types'
 const router = useRouter()
 const productStore = useProductStore()
 const newProducts = productStore.newProducts
 const featuredProducts = productStore.featuredProducts
 const cartStore = useCartStore()
-const addToCart = (product) => {
-  cartStore.addToCart(product)
-  alert('加入购物车成功！')
+const isLogin = localStorage.getItem('isLogin')
+const addToCart = (product: Product) => {
+  if (isLogin) {
+    cartStore.addToCart(product)
+    alert('加入购物车成功！')
+  }
 }
 </script>
 

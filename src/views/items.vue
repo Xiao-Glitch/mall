@@ -1,5 +1,8 @@
 <template>
   <div class="product-page">
+    <div class="goback">
+      <button @click="$router.go(-1)">返回</button>
+    </div>
     <div class="product-container">
       <!-- 左边大图区 -->
       <div class="gallery">
@@ -131,6 +134,7 @@ import { useCartStore } from '../stores/cartStore'
 import { useProductStore } from '../stores/products'
 import router from '../router'
 // import router from '@/router'
+const isLogin = localStorage.getItem('isLogin')
 const route = useRoute()
 const query = route.query
 const detailsStore = useDetailsStore()
@@ -165,11 +169,15 @@ const buyNow = () => {
 }
 
 const addToCart = () => {
-  if (product) {
-    cartStore.addToCart(product)
-    alert('加入购物车成功！')
+  if (isLogin) {
+    if (product) {
+      cartStore.addToCart(product)
+      alert('加入购物车成功！')
+    } else {
+      console.error('商品未找到，无法添加到购物车')
+    }
   } else {
-    console.error('商品未找到，无法添加到购物车')
+    alert('请先登录！')
   }
 }
 // const params = toRefs(detailsStore.getParams(query.id as string))
@@ -241,6 +249,25 @@ onMounted(() => {
   background: white;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  .goback {
+    margin-bottom: 10px;
+    button {
+      background: linear-gradient(to right, var(--lightPrimary), var(--primary));
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.2s;
+
+      &:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+    }
+  }
 }
 
 /* 商品主体区域 */

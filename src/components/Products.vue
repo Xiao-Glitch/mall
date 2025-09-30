@@ -59,19 +59,23 @@ import { useRouter } from 'vue-router'
 import { useSearchStore } from '../stores/search'
 import { watch, watchEffect, ref, toRefs } from 'vue'
 import { storeToRefs } from 'pinia'
+import type { Product } from '../types'
 const router = useRouter()
 const cartStore = useCartStore()
 const searchStore = useSearchStore()
 const { searchProducts } = storeToRefs(searchStore)
 
-const addToCart = (product) => {
-  cartStore.addToCart(product)
-  alert('加入购物车成功！')
-}
-
 const isLogin = JSON.parse(localStorage.getItem('isLogin') || 'false')
 const { products } = useProductStore()
 const items = ref()
+const addToCart = (product:Product) => {
+  if (isLogin) {
+    cartStore.addToCart(product)
+    alert('加入购物车成功！')
+  }
+}
+
+
 watch(
   searchProducts,
   (newInput) => {

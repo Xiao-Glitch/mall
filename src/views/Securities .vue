@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <div class="main-content">
+    <div v-if="isLogin" class="main-content">
       <!-- 左侧：订单详情 -->
       <div class="order-details">
         <!-- 配送信息 -->
@@ -128,7 +128,8 @@
         </div>
       </div>
     </div>
-
+    
+    <Dialog v-else></Dialog>
     <div class="copyright">
       <p>© 2025 精品商城 | 安全支付保障 | 7天无理由退货</p>
     </div>
@@ -138,19 +139,35 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useCartStore } from '../stores/cartStore'
 import { useRouter } from 'vue-router'
-
+import Dialog from '@/components/Dialog.vue'
 const router = useRouter()
 const cartStore = useCartStore()
 const cartItems = cartStore.items
+const isLogin = localStorage.getItem('isLogin')
 
 // 收货人信息
 const user = reactive({
   name: '',
   phone: '',
   address: '',
+})
+
+// 拿立即支付数据
+function buyNow () {
+  const product = cartStore.buyNowItem
+  console.log(product);
+  
+  // if (product) {
+  //   return product
+  // } else {
+  //   return useCartStore()
+  // }
+}
+onMounted(() => {
+  buyNow()
 })
 
 // 支付方式
