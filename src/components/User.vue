@@ -5,7 +5,7 @@
       <span v-if="isLoading"> <i class="fas fa-spinner fa-spin"></i> 正在退出...</span>
       <div class="user-details">
         <div class="avatar">
-          {{ currentUser?.name.charAt(0).toUpperCase() }}
+          <img :src="currentUser?.avatar">
         </div>
         <div class="user-text">
           <h4>{{ currentUser?.name }}</h4>
@@ -50,42 +50,52 @@ const debouncedLogout = useDebounce(logout, 600)
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 25px;
+  h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
 }
 
-.user-info h3 {
-  text-align: center;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e2e8f0;
-}
 
 .user-details {
   display: flex;
   align-items: center;
   gap: 15px;
+  .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
 }
 
-.avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
-}
 
-.user-text h4 {
+.user-text {
+  h4 {
   font-size: 18px;
   margin-bottom: 5px;
-}
-
-.user-text p {
+  }
+  p {
   color: var(--gray);
 }
+}
+
+
+
 
 .suer-under {
   display: flex;

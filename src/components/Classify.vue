@@ -40,7 +40,7 @@ const toCategories = (items: any) => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 /* 分类展示 */
 .categories {
   display: grid;
@@ -57,12 +57,12 @@ const toCategories = (items: any) => {
   box-shadow: var(--shadow);
   transition: var(--transition);
   cursor: pointer;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
 }
 
-.category-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
 
 .category-icon {
   width: 70px;

@@ -143,9 +143,10 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useCartStore } from '../stores/cartStore'
 import { useRouter } from 'vue-router'
 import Dialog from '@/components/Dialog.vue'
+import type { CartItem } from '../types/index'
 const router = useRouter()
 const cartStore = useCartStore()
-const cartItems = cartStore.items
+const cartItems = ref<CartItem[]>([])
 const isLogin = localStorage.getItem('isLogin')
 
 // 收货人信息
@@ -158,13 +159,16 @@ const user = reactive({
 // 拿立即支付数据
 function buyNow () {
   const product = cartStore.buyNowItem
-  console.log(product);
-  
-  // if (product) {
-  //   return product
-  // } else {
-  //   return useCartStore()
-  // }
+  if (product) {
+    cartItems.value = [product]
+    console.log(cartItems.value);
+    // return product
+  } else {
+    // return useCartStore()
+    cartStore.buyNowItem = null
+    cartItems.value = cartStore.items
+    console.log(cartStore.items)
+  }    
 }
 onMounted(() => {
   buyNow()
@@ -178,7 +182,7 @@ function selectPayment(method: string) {
 
 // 总价
 const prices = computed(() => {
-  return cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+  return cartItems.value.reduce((total, item) => total + item.price * item.quantity, 0)
 })
 
 // 显示通知

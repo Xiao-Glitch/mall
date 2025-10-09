@@ -125,7 +125,7 @@ const addToCart = (product: Product) => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 /* 首页特色区 */
 .featured-section {
   margin: 60px 0;
@@ -133,8 +133,6 @@ const addToCart = (product: Product) => {
 .products-grid {
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 30px;
   margin-bottom: 50px;
 }
 
@@ -145,12 +143,12 @@ const addToCart = (product: Product) => {
   box-shadow: var(--shadow);
   transition: var(--transition);
   position: relative;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
 }
 
-.product-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
 
 .product-badge {
   position: absolute;
@@ -180,7 +178,7 @@ const addToCart = (product: Product) => {
   font-size: 18px;
   margin-bottom: 10px;
   height: 44px;
-  overflow: hidden;
+  // overflow: hidden;
 }
 
 .product-price {
@@ -221,11 +219,11 @@ const addToCart = (product: Product) => {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  &:hover {
+    background: var(--lightPrimary);
+  }
 }
 
-.add-to-cart:hover {
-  background: var(--lightPrimary);
-}
 
 .favorite-btn {
   width: 40px;
@@ -238,13 +236,13 @@ const addToCart = (product: Product) => {
   justify-content: center;
   cursor: pointer;
   transition: var(--transition);
+  &:hover {
+    background: #fff0f3;
+    border-color: var(--primary);
+    color: var(--primary);
+  }
 }
 
-.favorite-btn:hover {
-  background: #fff0f3;
-  border-color: var(--primary);
-  color: var(--primary);
-}
 
 .section-header {
   display: flex;

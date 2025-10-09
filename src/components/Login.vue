@@ -408,7 +408,7 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .auth-container {
   flex: 1;
   display: flex;
@@ -438,44 +438,43 @@ onMounted(() => {
   text-align: center;
   position: relative;
   overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -80px;
+  }
 }
 
-.auth-banner::before {
-  content: '';
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
-  top: -100px;
-  right: -100px;
-}
-
-.auth-banner::after {
-  content: '';
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  bottom: -80px;
-  left: -80px;
-}
 
 .banner-content {
   position: relative;
   z-index: 2;
+  h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+  p {
+    opacity: 0.9;
+    margin-bottom: 30px;
+  }
 }
 
-.banner-content h2 {
-  font-size: 32px;
-  margin-bottom: 15px;
-}
-
-.banner-content p {
-  opacity: 0.9;
-  margin-bottom: 30px;
-}
 
 .banner-img {
   width: 200px;
@@ -486,11 +485,10 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
-}
-
-.banner-img i {
-  font-size: 80px;
-  color: white;
+  i {
+    font-size: 80px;
+    color: white;
+  }
 }
 
 .auth-form-container {
@@ -501,17 +499,17 @@ onMounted(() => {
 .form-header {
   text-align: center;
   margin-bottom: 30px;
+  h2 {
+    font-size: 28px;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: var(--gray);
+  }
 }
 
-.form-header h2 {
-  font-size: 28px;
-  color: var(--dark);
-  margin-bottom: 10px;
-}
-
-.form-header p {
-  color: var(--gray);
-}
 
 .tabs {
   display: flex;
@@ -531,28 +529,28 @@ onMounted(() => {
 
 .tab.active {
   color: var(--primary);
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary);
+  }
 }
 
-.tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: var(--primary);
-}
 
 .form-group {
   margin-bottom: 20px;
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--dark);
+  }
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-  color: var(--dark);
-}
 
 .form-control {
   width: 100%;
@@ -561,26 +559,26 @@ onMounted(() => {
   border-radius: 8px;
   font-size: 16px;
   transition: var(--transition);
+  &:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 62, 108, 0.2);
+  }
 }
 
-.form-control:focus {
-  border-color: var(--primary);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 62, 108, 0.2);
-}
 
 .password-container {
   position: relative;
+  i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--gray);
+  }
 }
 
-.password-container i {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: var(--gray);
-}
 
 .remember-forgot {
   display: flex;
@@ -593,23 +591,23 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
+  input {
+    width: 18px;
+    height: 18px;
+  }
 }
 
-.remember input {
-  width: 18px;
-  height: 18px;
-}
 
 .forgot-password {
   color: var(--primary);
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition);
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
-.forgot-password:hover {
-  text-decoration: underline;
-}
 
 .btn {
   width: 100%;
@@ -625,42 +623,40 @@ onMounted(() => {
 .btn-primary {
   background: var(--primary);
   color: white;
+  &:hover {
+    background: #e02e5e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 62, 108, 0.3);
+  }
 }
 
-.btn-primary:hover {
-  background: #e02e5e;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(255, 62, 108, 0.3);
-}
 
 .social-login {
   text-align: center;
   margin-top: 25px;
+  p {
+    margin-bottom: 15px;
+    color: var(--gray);
+    position: relative;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: #e2e8f0;
+    }
+    &::before {
+      left: 0;
+    }
+    
+    &::after {
+      right: 0;
+    }
+  }
 }
 
-.social-login p {
-  margin-bottom: 15px;
-  color: var(--gray);
-  position: relative;
-}
-
-.social-login p::before,
-.social-login p::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 30%;
-  height: 1px;
-  background: #e2e8f0;
-}
-
-.social-login p::before {
-  left: 0;
-}
-
-.social-login p::after {
-  right: 0;
-}
 
 .social-icons {
   display: flex;
@@ -679,11 +675,11 @@ onMounted(() => {
   color: white;
   cursor: pointer;
   transition: var(--transition);
+  &:hover {
+    transform: translateY(-3px);
+  }
 }
 
-.social-icon:hover {
-  transform: translateY(-3px);
-}
 
 .facebook {
   background: #3b5998;
@@ -766,13 +762,13 @@ onMounted(() => {
   box-shadow: var(--shadow);
   padding: 25px;
   margin-top: 30px;
+  h3 {
+   margin-bottom: 15px;
+   padding-bottom: 10px;
+   border-bottom: 1px solid #e2e8f0;
+  }
 }
 
-.user-info h3 {
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #e2e8f0;
-}
 
 .user-details {
   display: flex;
@@ -793,12 +789,14 @@ onMounted(() => {
   font-weight: bold;
 }
 
-.user-text h4 {
-  font-size: 18px;
-  margin-bottom: 5px;
+.user-text {
+  h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  p {
+    color: var(--gray);
+  }
 }
 
-.user-text p {
-  color: var(--gray);
-}
 </style>

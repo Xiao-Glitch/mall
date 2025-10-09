@@ -26,7 +26,7 @@ const handleClick = () => {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .banner {
   height: 300px;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -38,23 +38,23 @@ const handleClick = () => {
   color: white;
   position: relative;
   overflow: hidden;
+  .banner-content {
+    max-width: 500px;
+    z-index: 2;
+  }
+  h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+  }
+  
+  p {
+    margin-bottom: 25px;
+    font-size: 18px;
+    opacity: 0.9;
+  }
 }
 
-.banner-content {
-  max-width: 500px;
-  z-index: 2;
-}
 
-.banner h2 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.banner p {
-  margin-bottom: 25px;
-  font-size: 18px;
-  opacity: 0.9;
-}
 
 .banner-btn {
   background: white;
@@ -66,13 +66,11 @@ const handleClick = () => {
   font-size: 16px;
   cursor: pointer;
   transition: var(--transition);
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
 }
-
-.banner-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
 .banner-image {
   position: absolute;
   right: 0;
@@ -80,4 +78,6 @@ const handleClick = () => {
   height: 100%;
   opacity: 0.2;
 }
+
+
 </style>

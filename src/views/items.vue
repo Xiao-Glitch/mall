@@ -161,7 +161,9 @@ const product = productStore.getProductById(query.id as string)
 const buyNow = () => {
   if (product) {
     cartStore.setBuyNow(product, 1)
-    router.push('/cart/securities')
+    setTimeout(()=> {
+      router.replace('/cart/securities')
+    }, 800)
     console.log(product)
   } else {
     console.error('商品未找到')

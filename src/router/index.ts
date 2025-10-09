@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import Login from '@/views/Login.vue'
 import Register from '@/views/Register.vue'
 import Layout from '@/views/Layout.vue'
+import { KeepAlive } from 'vue'
 
 const routes: Array<RouteRecordRaw> = [
   {

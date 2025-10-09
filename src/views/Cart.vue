@@ -102,8 +102,8 @@ const cartItems = cartStore.items
 const isLogin = localStorage.getItem('isLogin')
 const checkout = () => {
   // cartStore.checkout()
-  console.log('error', cartStore.error)
   if (cartStore.error) {
+    console.log('error', cartStore.error)
     // alert(cartStore.error)
   } else {
     if (!cartStore.isEmpty) {

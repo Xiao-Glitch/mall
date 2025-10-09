@@ -1,4 +1,3 @@
-// 文件: stores/appStore.ts
 import { defineStore } from 'pinia'
 
 export const useAppStore = defineStore('app', {

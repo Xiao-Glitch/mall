@@ -10,7 +10,7 @@
           <div class="banner-img">
             <i class="fas fa-lock"></i>
           </div>
-          <h2>欢迎来到 FashionHub</h2>
+          <h2>欢迎来到 BoutiqueMall</h2>
           <p>加入我们，享受专属优惠和个性化购物体验</p>
         </div>
       </div>
@@ -759,11 +759,11 @@ onMounted(() => {
   transition: var(--transition);
   font-weight: 500;
   position: relative;
+  .active {
+    color: var(--primary);
+  }
 }
 
-.tab.active {
-  color: var(--primary);
-}
 
 .tab.disabled-tab {
   opacity: 0.5;

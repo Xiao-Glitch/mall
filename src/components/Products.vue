@@ -199,11 +199,11 @@ p {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  &:hover {
+    background: var(--lightPrimary);
+  }
 }
 
-.add-to-cart:hover {
-  background: var(--lightPrimary);
-}
 
 .favorite-btn {
   width: 40px;
