@@ -41,13 +41,30 @@
               >
             </div>
             <div class="product-actions">
+            <button class="add-to-cart" @click="
+              router.push({
+                name: 'Items',
+                query: {
+                  name: product.name,
+                  category: product.category,
+                  id: product.id,
+                  price: product.price,
+                  originalPrice: product.originalPrice,
+                  discount: product.discount,
+                  description: product.description,
+                },
+            })">
+              <i class="fas fa-eye"></i>
+              查看商品
+            </button>
+
               <button class="add-to-cart" @click="addToCart(product)">
                 <i class="fas fa-shopping-cart"></i>
                 加入购物车
               </button>
-              <button class="favorite-btn">
+              <!-- <button class="favorite-btn">
                 <i class="far fa-heart"></i>
-              </button>
+              </button> -->
             </div>
           </div>
         </div>
@@ -59,6 +76,10 @@
     <div class="featured-section">
       <div class="section-header">
         <h2 class="section-title">新品上市</h2>
+        <a href="#products" history="replace" class="view-all">
+          查看全部
+          <i class="fas fa-arrow-right"></i>
+        </a>
       </div>
       <div class="products-grid">
         <div v-for="product in newProducts" :key="product.id" class="product-card">
@@ -88,13 +109,30 @@
               <span class="current-price">¥{{ product.price.toFixed(2) }}</span>
             </div>
             <div class="product-actions">
+              <button class="add-to-cart" @click="
+                router.push({
+                  name: 'Items',
+                  query: {
+                    name: product.name,
+                    category: product.category,
+                    id: product.id,
+                    price: product.price,
+                    originalPrice: product.originalPrice,
+                    discount: product.discount,
+                    description: product.description,
+                  },
+                })">
+                <i class="fas fa-eye"></i>
+                  查看商品
+              </button>
+
               <button class="add-to-cart" @click="addToCart(product)">
                 <i class="fas fa-shopping-cart"></i>
                 加入购物车
               </button>
-              <button class="favorite-btn">
+              <!-- <button class="favorite-btn">
                 <i class="far fa-heart"></i>
-              </button>
+              </button> -->
             </div>
           </div>
         </div>
@@ -266,7 +304,7 @@ const addToCart = (product: Product) => {
   gap: 5px;
 }
 .products-grid {
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
 }
 </style>

@@ -45,11 +45,12 @@ const debouncedLogout = useDebounce(logout, 600)
 .user-info {
   position: fixed;
   top: 50px;
-  right: 356px;
+  right: 50%;
   background: white;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 25px;
+  transform: translateX(195%);
   h3 {
     text-align: center;
     margin-bottom: 15px;
@@ -57,7 +58,6 @@ const debouncedLogout = useDebounce(logout, 600)
     border-bottom: 1px solid #e2e8f0;
   }
 }
-
 
 .user-details {
   display: flex;

@@ -111,6 +111,7 @@ const checkout = () => {
     } else {
       setTimeout(() => {
         alert('正在跳转到结算页面')
+        cartStore.buyNowItem = null
         router.replace('/cart/securities')
       }, 1000)
     }

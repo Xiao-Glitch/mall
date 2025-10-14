@@ -1,12 +1,13 @@
 <template>
-  <div v-if="currentPage === 'products'" class="container" key="products">
+  <div v-if="cuentPage === 'products'" class="container" key="products">
     <div class="page-header">
       <h1>所有商品</h1>
       <p>探索我们所有的精选商品</p>
     </div>
 
-    <div v-if="isLogin" class="products-grid">
-      <div v-for="product in items" :key="product.id" class="product-card">
+    <template v-if="isLogin">
+      <div class="products-grid">
+      <div v-for="product in paginatedItems" :key="product.id" class="product-card">
         <div class="product-badge" v-if="product.discount">-{{ product.discount }}%</div>
         <img
           :src="product.image"
@@ -36,18 +37,60 @@
             >
           </div>
           <div class="product-actions">
+            <button class="add-to-cart" @click="
+            router.push({
+              name: 'Items',
+              query: {
+                name: product.name,
+                category: product.category,
+                id: product.id,
+                price: product.price,
+                originalPrice: product.originalPrice,
+                discount: product.discount,
+                description: product.description,
+              },
+            })">
+              <i class="fas fa-eye"></i>
+              查看商品
+            </button>
+            <!-- <button class="favorite-btn">
+              <i class="far fa-heart"></i>
+            </button> -->
             <button class="add-to-cart" @click="addToCart(product)">
               <i class="fas fa-shopping-cart"></i>
               加入购物车
             </button>
-            <button class="favorite-btn">
-              <i class="far fa-heart"></i>
-            </button>
           </div>
         </div>
       </div>
+      
     </div>
+              <!-- 分页器 -->
+    <div class="pagination">
+      <button
+        class="page-btn"
+        :disabled="currentPage === 1"
+        @click="updatePage(currentPage - 1)"
+      >
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <span class="page-info">
+        {{ currentPage }} / {{ totalPages }}
+      </span>
+
+      <button
+        class="page-btn"
+        :disabled="currentPage === totalPages"
+        @click="updatePage(currentPage + 1)"
+      >
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+    </template>
+    
     <Dialog v-else></Dialog>
+
   </div>
 </template>
 
@@ -57,7 +100,7 @@ import { useProductStore } from '../stores/products'
 import { useCartStore } from '../stores/cartStore'
 import { useRouter } from 'vue-router'
 import { useSearchStore } from '../stores/search'
-import { watch, watchEffect, ref, toRefs } from 'vue'
+import { watch, watchEffect, ref, toRefs, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import type { Product } from '../types'
 const router = useRouter()
@@ -65,9 +108,16 @@ const cartStore = useCartStore()
 const searchStore = useSearchStore()
 const { searchProducts } = storeToRefs(searchStore)
 
+const pageSize = 12
+const currentPage = ref(1)
+const paginatedItems = ref<Product[]>([])
+
+
+const totalPages = computed(() => Math.ceil(items.value.length / pageSize))
+
 const isLogin = JSON.parse(localStorage.getItem('isLogin') || 'false')
 const { products } = useProductStore()
-const items = ref()
+const items = ref<Product[]>([])
 const addToCart = (product:Product) => {
   if (isLogin) {
     cartStore.addToCart(product)
@@ -75,7 +125,22 @@ const addToCart = (product:Product) => {
   }
 }
 
+const updatePage = (page: number) => {
+  if (page < 1 || page > totalPages.value) return
+  currentPage.value = page
+  const start = (page -1) * pageSize
+  const end = start + pageSize
+  paginatedItems.value = items.value.slice(start, end)
+}
 
+watch(
+  items,
+  (newVal) => {
+    currentPage.value = 1
+    updatePage(1)
+  },
+  { immediate: true}
+)
 watch(
   searchProducts,
   (newInput) => {
@@ -92,7 +157,7 @@ watch(
   { deep: true },
 )
 
-const currentPage = 'products'
+const cuentPage = 'products'
 </script>
 
 <style lang="scss" scoped>
@@ -221,5 +286,41 @@ p {
     border-color: var(--primary);
     color: var(--primary);
   }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.page-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.page-info {
+  font-size: 14px;
+  color: var(--gray);
+  user-select: none;
 }
 </style>

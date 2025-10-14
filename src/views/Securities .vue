@@ -2,8 +2,7 @@
   <div class="container">
     <div class="header">
       <div class="logo">
-        <i class="fas fa-shopping-bag"></i>
-        精品商城
+        <a href="/">精品商城</a>
       </div>
       <div class="breadcrumb">
         <router-link replace to="/cart">购物车</router-link>
@@ -139,7 +138,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, toRaw } from 'vue'
 import { useCartStore } from '../stores/cartStore'
 import { useRouter } from 'vue-router'
 import Dialog from '@/components/Dialog.vue'
@@ -222,7 +221,7 @@ function placeOrder() {
 
   const order = {
     id: Date.now(),
-    items: cartItems,
+    items: toRaw(cartItems.value),
     user: { ...user },
     payment: selectedPayment.value,
     total: prices.value,
@@ -329,7 +328,6 @@ function placeOrder() {
   .form-input {
     width: 100%;
     padding: 14px;
-    background: var(--gray);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     color: var(--text-light);
@@ -362,7 +360,8 @@ function placeOrder() {
       border-color: var(--success);
     }
     &:hover {
-      background: var(--lightPrimary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
   }
 }
